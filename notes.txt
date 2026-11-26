@@ -1,0 +1,49 @@
+I've made commented sources for all three versions, and all three rebuild byte for byte. COMAL.ASM gives your Junior binary, and with -dKIM it gives the Junior binary with your KIM patches applied. COMALD65.ASM gives the DOS65 file, including its 8-byte header. I checked the builds with my own assembler that follows the TASM rules, not with real TASM or ptasm, so please do one ptasm build to confirm.
+
+What's in the sources
+
+Base: KGN COMAL is Microsoft 6502 BASIC of the Applesoft II family. Labels and comments are taken from Microsoft's M6502 source wherever the code is identical. Comments I added end in (*); the header explains how the COMAL block statements (IF, WHILE, PROC, CASE and so on) work.
+Junior names: monitor calls use the names from the printer monitor and $1C00 sources you sent.
+KIM-1: the -dKIM parts use the official KIM names and your KGETCH/KOUTCH/KCRLF routines.
+Patch file bug: in patches.asm the label L28D0 sits on the load routine instead of the get-ID routine at $28D0. As written, SAVE would call LOAD and LOAD would call itself. I used the get-ID routine as intended.
+DOS65: most of the code is at the same addresses as the Junior version, so I carried those names over. The new code at $4800 has new names. AUTFL, CLOALL and IOBUF come from fragments of the original source text that are still in the file at $4D61. I couldn't find DOS65 documentation, so the names of the DOS65 entry points come from how COMAL uses them; the uncertain ones are marked "?".
+
+Bugs in the Junior/KIM version (both are correct in DOS65; -dFIX corrects them in COMAL.ASM, and the FIX binaries have them corrected):
+
+CASE: the jump table entry for CASE is $4563 instead of $4573. It lands inside ENDPROC, which is why the manual reports "ENDPROC WITHOUT EXEC". I tested the corrected entry in an emulator: CASE with WHEN/OTHERWISE works for numbers and strings.
+CONT: when there is nothing to continue it loads error offset $22 instead of $D2, so it prints "?OUT EXEC ERROR" instead of "?CAN'T CONTINUE ERROR".
+
+Other things I found
+
+LIST after an error: RUN temporarily relinks the program so that only the first line and the PROC/LABEL lines are chained. Only END restores the links. After a run-time error, LIST shows just those lines until you enter any line. I confirmed this in the emulator.
+KIM version: it still writes the Junior break vector ($1A7C/D) and reads $1A60, because those parts of your patch were commented out.
+DOS65:
+IN$ has a keyword but no function behind it; it executes BRK.
+CLOSE without a channel number closes all files but clears only one byte of the channel table at $0300.
+LOAD ends with JMP $2662, which is the middle of an instruction. This looks like a bug, so it is marked "?" in the source.
+"ON:" is Microsoft's ON…GOTO with line numbers, which doesn't fit COMAL's GOTO to a label.
+Leftovers:
+"MICROSOFT!" is stored backwards and XORed with $87 at $4094.
+A second copy of the tail of the keyword table follows the real one.
+Dead pieces of GOSUB/RETURN code are marked unused in the source.
+
+Build commands:
+
+ptasm -65 -b COMAL.ASM COMAL.BIN
+ptasm -65 -b -dKIM COMAL.ASM COMALKIM.BIN
+ptasm -65 -b COMALD65.ASM COMALD65.BIN
+
+Files are in out/:
+
+COMAL.ASM
+COMALD65.ASM
+COMAL.BIN
+COMALKIM.BIN
+COMALD65.BIN
+COMALFIX.BIN
+COMALKIMFIX.BIN
+
+Sources:
+
+Microsoft's original 6502 BASIC source (m6502.asm)
+The mist64/msbasic reconstruction
