@@ -13,6 +13,7 @@ Sources and binaries, fixes, documents (with fixes)
 
 - sources of  COMAL 
 - binaries as output of assembling the sources
+  - COMAL(FIX) is the Elektor Junior version
 - the scanned documents 
 ### Tech Stack
 
