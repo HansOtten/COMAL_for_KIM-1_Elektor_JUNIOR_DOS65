@@ -35,6 +35,3 @@ This COMAL is based upon early MICROSOFT BASIC for the 6502, like floating point
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
----
-
-Made with ? by [username](https://github.com/username)
