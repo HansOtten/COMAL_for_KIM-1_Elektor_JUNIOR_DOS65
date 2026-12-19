@@ -1,7 +1,7 @@
 # COMAL for KIM-1, Elektor Junior and DOS65
 
-KGN (KIM Gebruikersclub Nederland) COMAL language for 6502.
-Sources and binaries, fixes, documents (with fixes).
+KGN (KIM Gebruikersclub Nederland) COMAL language for 6502.  
+Sources and binaries, fixes, documents (with fixes).  
 Original author Ruud Uphoff, based upon the Microsoft 6502 Basic interpreter.
 
 ## Table of Contents
